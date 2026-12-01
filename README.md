@@ -20,6 +20,43 @@ kstack is a folder of `skills/<name>/SKILL.md`. Copy the `skills/` folder into y
 
 No plugin, CLI login, model config, or external service is required. See the **Platform notes** section in [`kid-mode`](skills/kid-mode/SKILL.md) for how to map the few capabilities that vary by platform.
 
+### Install script
+
+`install.sh` copies the skills into a harness's skill folder and can optionally register the two subagents. It is idempotent: existing files are skipped unless `--force` is given.
+
+```bash
+git clone https://github.com/KidLau/kstack.git && cd kstack
+./install.sh                 # GitHub Copilot, user folder (~/.copilot/skills/)
+./install.sh --agents        # also register kid-agent + comment-reviewer
+./install.sh --help          # all options
+```
+
+Options:
+
+| Flag | Meaning |
+|---|---|
+| `--harness copilot\|claude\|codex` | Target harness (default `copilot`) |
+| `--agents` | Also install subagents (`*.agent.md` for Copilot, `*.md` for Claude) |
+| `--project` | Install into the current repo instead of the user folder |
+| `--force` | Overwrite existing skills/agents of the same name |
+
+Install locations:
+
+| Harness | User skills | Project skills | User agents |
+|---|---|---|---|
+| Copilot | `~/.copilot/skills/` | `.github/skills/` | `~/.copilot/agents/*.agent.md` |
+| Claude | `~/.claude/skills/` | `.claude/skills/` | `~/.claude/agents/*.md` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` | n/a |
+
+You can also copy manually: clone the repo and copy its `skills/` directory into any of the skill folders above. The whole stack works from the folder alone.
+
+### Copilot notes
+
+- All 57 skills have valid frontmatter for Copilot (`name` matches the directory, lowercase + hyphens only). They load without error.
+- Every skill sets `disable-model-invocation: true`, so Copilot loads them only when you type `/skill-name`. Start tasks with `/kid-mode`, which routes to the rest. To let Copilot auto-load skills by relevance, remove that line from the skills you want automatic.
+- `agents/` is not consumed by Copilot directly. Use `--agents` to convert the two definitions into `.agent.md` files under `~/.copilot/agents/`. Without them, `kid-mode` falls back to a general-purpose subagent, so the stack still works.
+- `typescript-best-practices` carries a `paths:` field from Cursor. Copilot ignores it; the skill still loads.
+
 ## Get started
 
 1. Use `/kid-mode` at the start of any task that needs rigor.
