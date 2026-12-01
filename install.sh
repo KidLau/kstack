@@ -8,19 +8,20 @@ SRC_SKILLS="$SRC_DIR/skills"
 SRC_AGENTS="$SRC_DIR/agents"
 
 HARNESS="copilot"
-INSTALL_AGENTS=0
+INSTALL_AGENTS=1
 PROJECT=0
 FORCE=0
 
 usage() {
   cat <<EOF
-Install kstack skills (and optionally subagents) into an agent harness.
+Install kstack into an agent harness. By default this installs everything:
+all 57 skills plus the two subagents (kid-agent, comment-reviewer).
 
 Usage: ./install.sh [options]
 
 Options:
   --harness NAME   Target harness: copilot | claude | codex   (default: copilot)
-  --agents         Also install the two subagents (kid-agent, comment-reviewer)
+  --no-agents      Skip the two subagents (skills only)
   --project        Install into the current project instead of the user folder
   --force          Overwrite existing skills/agents with the same name
   --help           Show this help
@@ -36,10 +37,10 @@ Project locations (with --project, relative to the current directory):
   codex     .agents/skills/  agents: not supported
 
 Examples:
-  ./install.sh                       # Copilot user skills
-  ./install.sh --agents              # + register subagents
-  ./install.sh --harness claude --agents
-  ./install.sh --project --force
+  ./install.sh                       # Copilot: all skills + both agents
+  ./install.sh --no-agents           # skills only
+  ./install.sh --harness claude      # Claude, full install
+  ./install.sh --project --force     # full install into current project
 EOF
 }
 
@@ -49,6 +50,7 @@ while [ "$#" -gt 0 ]; do
       [ "$#" -ge 2 ] || { echo "Error: --harness needs a value" >&2; exit 1; }
       HARNESS="$2"; shift 2 ;;
     --agents) INSTALL_AGENTS=1; shift ;;
+    --no-agents) INSTALL_AGENTS=0; shift ;;
     --project) PROJECT=1; shift ;;
     --force) FORCE=1; shift ;;
     --help|-h) usage; exit 0 ;;
