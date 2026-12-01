@@ -22,38 +22,27 @@ No plugin, CLI login, model config, or external service is required. See the **P
 
 ### Install script
 
-`install.sh` does a full install by default: all 57 skills plus the two subagents, into the harness's user folder. It is idempotent: existing files are skipped unless `--force` is given. No arguments are needed for a complete install.
+`install.sh` takes no arguments. Run it and it installs everything into GitHub Copilot's user folder: all 57 skills plus the two subagents. It is safe to re-run — anything already installed is left untouched. To refresh after a `git pull`, delete the target folders first and run it again.
 
 ```bash
 git clone https://github.com/KidLau/kstack.git && cd kstack
-./install.sh                 # Copilot: all skills + both agents, user folder
-./install.sh --help          # all options
+./install.sh
 ```
-
-Options:
-
-| Flag | Meaning |
-|---|---|
-| `--harness copilot\|claude\|codex` | Target harness (default `copilot`) |
-| `--no-agents` | Skip the two subagents (skills only) |
-| `--project` | Install into the current repo instead of the user folder |
-| `--force` | Overwrite existing skills/agents of the same name |
 
 Install locations:
 
-| Harness | User skills | Project skills | User agents |
-|---|---|---|---|
-| Copilot | `~/.copilot/skills/` | `.github/skills/` | `~/.copilot/agents/*.agent.md` |
-| Claude | `~/.claude/skills/` | `.claude/skills/` | `~/.claude/agents/*.md` |
-| Codex | `~/.agents/skills/` | `.agents/skills/` | n/a |
+| What | Where |
+|---|---|
+| Skills | `~/.copilot/skills/` |
+| Agents | `~/.copilot/agents/*.agent.md` |
 
-You can also copy manually: clone the repo and copy its `skills/` directory into any of the skill folders above. The whole stack works from the folder alone.
+Using a different harness? No script needed — just copy. Clone the repo and copy its `skills/` directory into your platform's skill folder (`~/.claude/skills/`, `~/.agents/skills/`, `.github/skills/`, etc.). The whole stack works from the folder alone. See the **Platform notes** section in [`kid-mode`](skills/kid-mode/SKILL.md).
 
 ### Copilot notes
 
 - All 57 skills have valid frontmatter for Copilot (`name` matches the directory, lowercase + hyphens only). They load without error.
 - Every skill sets `disable-model-invocation: true`, so Copilot loads them only when you type `/skill-name`. Start tasks with `/kid-mode`, which routes to the rest. To let Copilot auto-load skills by relevance, remove that line from the skills you want automatic.
-- `agents/` is not consumed by Copilot directly. By default `install.sh` converts the two definitions into `.agent.md` files under `~/.copilot/agents/`; use `--no-agents` to skip. Without them, `kid-mode` falls back to a general-purpose subagent, so the stack still works.
+- `agents/` is not consumed by Copilot directly. `install.sh` converts the two definitions into `.agent.md` files under `~/.copilot/agents/`. They stay out of the top-level agent picker (delegates of `kid-mode`); without them, `kid-mode` falls back to a general-purpose subagent, so the stack still works.
 - `typescript-best-practices` carries a `paths:` field from Cursor. Copilot ignores it; the skill still loads.
 
 ## Get started
