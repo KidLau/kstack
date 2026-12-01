@@ -1,6 +1,6 @@
 ---
 name: kid-mode
-description: kid's working style for rigorous, verifiable engineering: deep-first execution, deliberate delegation, verified work, and unslopped prose. Use for /kid-mode, "work in kid mode", or any task that needs rigor.
+description: "kid's working style for rigorous, verifiable engineering: deep-first execution, deliberate delegation, verified work, and unslopped prose. Use for /kid-mode, 'work in kid mode', or any task that needs rigor."
 disable-model-invocation: true
 ---
 

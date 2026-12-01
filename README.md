@@ -22,7 +22,7 @@ No plugin, CLI login, model config, or external service is required. See the **P
 
 ### Install script
 
-`install.sh` takes no arguments. Run it and it installs everything into GitHub Copilot's user folder: all 57 skills plus the two subagents. It is safe to re-run — anything already installed is left untouched. To refresh after a `git pull`, delete the target folders first and run it again.
+`install.sh` takes no arguments. Run it and it installs everything into GitHub Copilot's user folder: all 57 skills plus the two subagents. Re-running overwrites any previously installed copies with the current repo version, so just run it again after a `git pull` to refresh.
 
 ```bash
 git clone https://github.com/KidLau/kstack.git && cd kstack
