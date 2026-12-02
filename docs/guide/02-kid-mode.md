@@ -98,7 +98,7 @@ continue
 keep going until done
 ```
 
-Short works because the playbook holds the structure, and a a mode that keeps `/kid-mode` in context keeps `/kid-mode` in context on every turn. [Set up kstack](./01-setup.md#run-your-first-task) shows how to start one. Your words carry the intent, and the skill carries the rigor.
+Short works because the playbook holds the structure, and a mode that keeps `/kid-mode` in context carries it on every turn. [Set up kstack](./01-setup.md#run-your-first-task) shows how to start one. Your words carry the intent, and the skill carries the rigor.
 
 ## Switch tasks with "new task"
 
@@ -112,7 +112,7 @@ A long chat accumulates context from the last task. When you change subjects, sa
 
 ## Give parallel work its own machine
 
-If you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a [isolated subagent](https://your harness.com/docs/subagents#cloud-subagents). Each one gets its own VM and branch, so it can install dependencies, run your app, and record video of the result without touching your machine. Type your platform's isolated-subagent command before the task, or ask the parent chat to hand work to isolated subagents with their own workspaces.
+If you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is an isolated subagent with its own workspace. Each one gets its own VM and branch, so it can install dependencies, run your app, and record video of the result without touching your machine. Ask for that isolation before the task, or ask the parent chat to hand work to isolated subagents.
 
 When the work has to stay local, ask for a worktree up front:
 
